@@ -1,8 +1,11 @@
-{% if post.website %}{% capture thumbnail %}{% browsershot post.website %}{% endcapture %}{% endif %}
-{% if post.video %}{% capture thumbnail %}https://i.ytimg.com/vi_webp/{{ post.video }}/maxresdefault.webp{% endcapture %}{% endif %}
-{% if post.image %}{% capture thumbnail %}{{ post.image }}{% endcapture %}{% endif %}
+{% comment %}Use a supplied image or video thumbnail before requesting a website screenshot.{% endcomment %}
+{% assign thumbnail = "" %}
+{% if post.image %}{% assign thumbnail = post.image %}
+{% elsif post.video %}{% capture thumbnail %}https://i.ytimg.com/vi_webp/{{ post.video }}/maxresdefault.webp{% endcapture %}
+{% elsif post.website %}{% capture thumbnail %}{% browsershot post.website %}{% endcapture %}
+{% endif %}
 <article class="">
-	{% if thumbnail %}
+	{% if thumbnail != empty %}
 	<a href="{{ post.url }}" class="m0 bg-blue p2 display-block">
 		<img
 			alt="Screenshot of {{ post.title }}"

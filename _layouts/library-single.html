@@ -4,9 +4,12 @@ layout: page
 {% if page.active == false %}
 <p class="m-y5 p4 bg-black fg-yellow"><strong>{{ page.title }}</strong> has been closed or is no-longer online 😞.</p>
 {% endif %}
-{% if page.website %}{% capture thumbnail %}{% browsershot page.website %}{% endcapture %}{% endif %}
-{% if page.video %}{% capture thumbnail %}https://i.ytimg.com/vi_webp/{{ page.video }}/maxresdefault.webp{% endcapture %}{% endif %}
-{% if page.image %}{% capture thumbnail %}{{ page.image }}{% endcapture %}{% endif %}
+{% comment %}Use a supplied image or video thumbnail before requesting a website screenshot.{% endcomment %}
+{% assign thumbnail = "" %}
+{% if page.image %}{% assign thumbnail = page.image %}
+{% elsif page.video %}{% capture thumbnail %}https://i.ytimg.com/vi_webp/{{ page.video }}/maxresdefault.webp{% endcapture %}
+{% elsif page.website %}{% capture thumbnail %}{% browsershot page.website %}{% endcapture %}
+{% endif %}
 
 <div class="flex gap5">
 	<div class="w100">
@@ -15,7 +18,7 @@ layout: page
 		{{ content }}
 	</div>
 	<sidebar class="f5 w6">
-		{% if thumbnail %}
+		{% if thumbnail != empty %}
 		<img
 			alt="Screenshot of {{ page.title }}"
 			src="{{ thumbnail }}"
@@ -30,13 +33,15 @@ layout: page
 	</sidebar>
 </div>
 
+
 <p class="m-t5"><a href="/library/" class="btn">&larr; More from the Library</a></p>
+
 
 
 {%- if page.related %}
 <section class="container m-y5">
 
-	<h2 class="f3">Related Library Items</h2>
+	<h2 class="f2">Related Library Items</h2>
 
 	<div class="t:grid grid-cols2">
 	{%- for related_post in page.related -%}
@@ -47,3 +52,23 @@ layout: page
 
 </section>
 {% endif %}
+
+
+
+
+{%- if page.mentioned_posts %}
+<section class="container m-y5">
+
+	<h2 class="f2">{{ page.title }} Mentioned in the Newsletter</h2>
+
+	<div class="t:grid grid-cols2">
+	{%- for related_post in page.mentioned_posts -%}
+	{% assign post = site.posts | where: "title", related_post | first %}
+	{% include post-archive.html post=post %}
+	{%- endfor -%}
+	</div>
+
+</section>
+{% endif %}
+
+

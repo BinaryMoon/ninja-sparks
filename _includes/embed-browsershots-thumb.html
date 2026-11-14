@@ -1,8 +1,11 @@
 {% if include.url %}
 {% capture thumbnail %}{% browsershot include.url %}{% endcapture %}
+{% comment %}Resize only when there is a local screenshot to read.{% endcomment %}
+{% if thumbnail != empty %}
 <img
 	src="{{ thumbnail | resize: "260x180^" }}"
 	class="browsershot b-br1" style="margin-right: 1rem; margin-top: 0.5rem; float: left;"
 	alt="{{ include.alt | default: "Website Screenshot" }}"
 />
+{% endif %}
 {% endif %}
