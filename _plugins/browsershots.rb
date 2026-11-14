@@ -2,115 +2,111 @@ require 'net/http'
 require 'uri'
 require 'fileutils'
 require 'digest'
+require 'tempfile'
 
 module Jekyll
+  # Fetch website screenshots for Liquid templates and share them across pages.
   class BrowserShotTag < Liquid::Tag
     DEFAULT_IMAGE_URL = 'https://s0.wp.com/mshots/v1/default'
-    @cache_dir = nil
+    HTTP_TIMEOUT = 3
+    REDIRECT_LIMIT = 3
 
+    # Store the Liquid variable or literal URL supplied by the template.
     def initialize(tag_name, page_url, tokens)
       super
       @page_url = page_url.strip
-      @retry_limit = 10 # Increase retry limit to handle slow screenshot generation
-      @retry_delay = 5 # seconds
     end
 
+    # Remember both hits and misses so every page gets the same result this build.
     def render(context)
-      # Resolve the page_url from the Liquid context
-      resolved_url = context[@page_url] || @page_url
-      resolved_url = resolved_url.strip
+      resolved_url = (context[@page_url] || @page_url).strip
+      return '' if resolved_url.empty?
 
-      # Get the cache expiration age from the site config or default to 30 days
-      site_config = context.registers[:site].config
-      cache_age_limit = site_config.dig('browsershot', 'cache_age_limit') || 30 # days
+      site = context.registers[:site]
+      results = site.instance_variable_get(:@browsershot_results) || {}
+      site.instance_variable_set(:@browsershot_results, results)
+      return results[resolved_url] if results.key?(resolved_url)
 
-      # Get the cache directory from the site config or use default
-      @cache_dir = site_config.dig('browsershot', 'cache_directory') || "cache/browsershots"
-
-      # Clean up old cached files if necessary
-      clean_old_cache_files(cache_age_limit) if context.registers[:site].config.dig('browsershot', 'clean_cache_on_build')
-
-      # Generate the screenshot URL
-      sanitized_url = URI.encode_www_form_component(resolved_url.gsub('https://', ''))
-      screenshot_url = "https://s.wordpress.com/mshots/v1/#{sanitized_url}?w=750"
-      url_hash = Digest::MD5.hexdigest(resolved_url)
-      cached_file_path = File.join(@cache_dir, url_hash + ".png")
-
-      # Delete cached file if it's older than the cache age limit
-      if File.exist?(cached_file_path) && cache_expired?(cached_file_path, cache_age_limit)
-        File.delete(cached_file_path)
-        Jekyll.logger.info "BrowserShotTag", "Cached screenshot for #{resolved_url} is older than #{cache_age_limit} days. Deleting and fetching again."
-      end
-
-      # Return cached file path if it already exists
-      return "/#{cached_file_path}" if File.exist?(cached_file_path)
-
-      # Output the URL being requested
-      Jekyll.logger.info "BrowserShotTag", "Attempting to fetch screenshot from URL: #{screenshot_url}"
-
-      # Make sure cache directory exists
-      FileUtils.mkdir_p(@cache_dir)
-
-      # Attempt to fetch and save the image
-      @retry_limit.times do |attempt|
-        uri = URI(screenshot_url)
-        response = fetch_with_redirect(uri)
-
-        if response.is_a?(Net::HTTPSuccess)
-          File.open(cached_file_path, 'wb') do |file|
-            file.write(response.body)
-          end
-
-          return "/#{cached_file_path}"
-        else
-          Jekyll.logger.warn "BrowserShotTag", "Failed to fetch screenshot for #{resolved_url}: #{response.code} #{response.message}"
-          sleep @retry_delay # Add a delay between retries
-        end
-      end
-
-      Jekyll.logger.error "BrowserShotTag", "Unable to fetch a valid screenshot after #{@retry_limit} attempts."
-      return ""
+      results[resolved_url] = screenshot_path(site, resolved_url)
     end
 
     private
 
-    def fetch_with_redirect(uri, limit = 10)
-      raise ArgumentError, 'HTTP redirect too deep' if limit == 0
+    # Use the existing cache filename so screenshots survive across builds.
+    def screenshot_path(site, url)
+      options = site.config.fetch('browsershot', {})
+      directory = options.fetch('cache_directory', 'cache/browsershots')
+      age_limit = options.fetch('cache_age_limit', 30)
+      filename = "#{Digest::MD5.hexdigest(url)}.png"
+      relative_path = File.join(directory, filename)
+      path = site.in_source_dir(relative_path)
+      cached = File.file?(path)
 
-      response = Net::HTTP.get_response(uri)
-      case response
-      when Net::HTTPRedirection
-        new_uri = URI(response['location'])
-        if response['location'].include?(DEFAULT_IMAGE_URL)
-          Jekyll.logger.info "BrowserShotTag", "Redirected to default image URL, treating as failure."
-          return Net::HTTPResponse::CODE_TO_OBJ['400'].new("1.1", "400", "Redirected to default image") # Custom failure response
-        else
-          fetch_with_redirect(new_uri, limit - 1)
+      if !cached || expired?(path, age_limit)
+        image = fetch_image(url)
+        if image
+          save_image(path, image)
+          # Jekyll scans static files before rendering. Register new files for this build.
+          site.static_files << Jekyll::StaticFile.new(site, site.source, directory, filename) unless cached
+          cached = true
         end
-      else
-        response
+      end
+
+      cached ? "/#{relative_path}" : ''
+    end
+
+    # A placeholder means WordPress may still be generating the image. A later
+    # build can check again while this build uses the last saved screenshot.
+    def fetch_image(url)
+      encoded_url = URI.encode_www_form_component(url.delete_prefix('https://'))
+      uri = URI("https://s.wordpress.com/mshots/v1/#{encoded_url}?w=750")
+
+      (REDIRECT_LIMIT + 1).times do
+        response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https',
+          open_timeout: HTTP_TIMEOUT, read_timeout: HTTP_TIMEOUT, max_retries: 0) do |http|
+          http.get(uri.request_uri)
+        end
+
+        if response.is_a?(Net::HTTPSuccess)
+          return response.body if response.content_type&.start_with?('image/') && !response.body.to_s.empty?
+          return nil
+        end
+
+        location = response['location']
+        break unless response.is_a?(Net::HTTPRedirection) && location
+        uri = URI.join(uri, location)
+        return nil if uri.to_s.start_with?(DEFAULT_IMAGE_URL)
+        break unless uri.is_a?(URI::HTTP)
+      end
+
+      Jekyll.logger.warn 'BrowserShotTag:', "Screenshot unavailable for #{url}"
+      nil
+    rescue IOError, SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError, URI::Error, Net::HTTPBadResponse => error
+      Jekyll.logger.warn 'BrowserShotTag:', "Could not fetch #{url}: #{error.message}"
+      nil
+    end
+
+    # Replace the old file only after the complete download has been written.
+    def save_image(path, image)
+      directory = File.dirname(path)
+      FileUtils.mkdir_p(directory)
+      Tempfile.create('browsershot', directory, binmode: true) do |file|
+        file.write(image)
+        file.close
+        File.rename(file.path, path)
       end
     end
 
-    def cache_expired?(file_path, age_limit_days)
-      file_age_days = (Time.now - File.mtime(file_path)) / (60 * 60 * 24)
-      file_age_days > age_limit_days
-    end
-
-    def clean_old_cache_files(age_limit_days)
-      return unless Dir.exist?(@cache_dir)
-
-      Dir.foreach(@cache_dir) do |file|
-        next if file == '.' || file == '..'
-
-        file_path = File.join(@cache_dir, file)
-        if File.file?(file_path) && cache_expired?(file_path, age_limit_days)
-          File.delete(file_path)
-          Jekyll.logger.info "BrowserShotTag", "Deleted old cached file: #{file_path}"
-        end
-      end
+    # Expired screenshots stay on disk so they can be used during a failed refresh.
+    def expired?(path, age_limit)
+      Time.now - File.mtime(path) > age_limit * 86_400
     end
   end
+end
+
+# Clear remembered results before each render, including live reloads.
+Jekyll::Hooks.register :site, :pre_render do |site|
+  site.instance_variable_set(:@browsershot_results, {})
 end
 
 Liquid::Template.register_tag('browsershot', Jekyll::BrowserShotTag)
