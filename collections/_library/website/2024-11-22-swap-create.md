@@ -15,6 +15,9 @@ keywords:
   - create
   - alternative adobe
   - adobe
+mentioned_posts:
+  - Creative Tools, Then and Now
+  - New Tools, Old Magic
 ---
 ## SwapCreate - Find Creative Alternatives to Adobe
 

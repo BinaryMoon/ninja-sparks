@@ -16,6 +16,8 @@ keywords:
   - studio
   - creative
   - serif
+mentioned_posts:
+  - New Tools, Old Magic
 ---
 Affinity Studio is the new all-in-one creative app from Serif, combining bitmap editing, vector design and desktop publishing in a single tool. It replaces the previous Affinity Photo, Designer and Publisher apps, which were paid individually. The new app is free to use, with optional paid Canva features.
 

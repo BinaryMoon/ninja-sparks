@@ -15,6 +15,8 @@ keywords:
   - notetaking app
   - note
   - device
+mentioned_posts:
+  - Note Taking, and Drawing Skills
 ---
 [Simplenote]({{ page.website }}) is a free note-taking app developed by Automattic. It allows users to create and manage plain text notes across multiple devices. Notes are synced in real time through the cloud and can be accessed via mobile apps (iOS, Android), desktop apps (Windows, macOS, Linux), or a web interface.
 

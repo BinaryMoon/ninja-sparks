@@ -15,6 +15,11 @@ keywords:
   - fold toys
   - paper toys
   - toys creative
+mentioned_posts:
+  - Things You Can Hold
+  - The Week Everything Clicked
+  - Papercraft Tools and Lego Experiments
+  - Paper Toys and Zelda
 ---
 **Fold Up Toys** is a creative website dedicated to downloadable paper toys designed by Alex Gwynne. Each toy is typically laid out on a single printable sheet and crafted to be cut out, folded, and glued together. The designs cover a wide range of themes, from pop culture to original creations, and are known for their charm, clever engineering, and accessible format.
 

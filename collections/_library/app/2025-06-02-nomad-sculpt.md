@@ -15,6 +15,8 @@ keywords:
   - sculpt
   - nomad sculpt
   - ipad
+mentioned_posts:
+  - 3D Sculpting on Mobile
 ---
 Nomad Sculpt is a professional-grade 3D sculpting app designed for mobile devices, especially iPad. It offers real-time sculpting with tools like dynamesh-style remeshing, masking, symmetry, layers, alphas, and vertex painting. The app also includes basic rendering features for showcasing finished models without needing to export.
 

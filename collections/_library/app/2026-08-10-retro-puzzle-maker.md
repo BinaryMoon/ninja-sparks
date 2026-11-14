@@ -15,7 +15,9 @@ keywords:
   - retro puzzle
   - puzzle maker
   - retro
-  - maker
+  - nes
+mentioned_posts:
+  - Games, Constraints and Creativity
 ---
 Retro Puzzle Maker is a free browser-based tool for creating puzzle games that run on the original Nintendo Entertainment System (NES).
 

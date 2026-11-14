@@ -16,6 +16,11 @@ keywords:
   - pocket
   - game
   - platformer game
+mentioned_posts:
+  - Google’s Hidden Game Maker
+  - Small Games and Big Ideas
+  - Retro Game Making, and Custom TCGs
+  - Game Making and Movie Magic
 ---
 **Pocket Platformer** is a browser-based app for creating retro-style platformer games. It features an intuitive drag-and-drop interface, making it easy to design levels, add characters, and experiment with mechanics.
 

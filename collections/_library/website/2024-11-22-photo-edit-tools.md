@@ -4,9 +4,9 @@ description: A collection of browser based tools for editing photos. All online,
 website: https://photoedittools.com
 related:
   - AudioMass
+  - Brush Ninja
   - Gameboy Studio Music
   - Twine
-  - Brush Ninja
   - 'Lunacy - Icons8'
   - Pixel Cam
 keywords:
@@ -15,6 +15,12 @@ keywords:
   - private
   - photo edit tools
   - bulk
+mentioned_posts:
+  - Shoelaces, Rabbits, and More Niche Sites
+  - Bulk Photo Tools and Behind the Scenes
+  - Driving Nowhere (on purpose)
+  - Note Taking, and Drawing Skills
+  - Photo Editing and Cardboard Models
 ---
 ## Bulk Photo Editing Made Easy
 

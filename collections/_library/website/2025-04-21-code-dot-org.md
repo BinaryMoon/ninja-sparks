@@ -15,6 +15,8 @@ keywords:
   - learner
   - lab
   - coding
+mentioned_posts:
+  - Programming and Games
 ---
 {% include embed-image.html image="/images/updates/code-dot-org.png" caption="Code.org homepage" %}
 

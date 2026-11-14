@@ -16,6 +16,8 @@ keywords:
   - free printable
   - printable puzzle
   - word
+mentioned_posts:
+  - Programming and Games
 ---
 ## Ninja Puzzles - Your Free Printable Puzzle Playground
 

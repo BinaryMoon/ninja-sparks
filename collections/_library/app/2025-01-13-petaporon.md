@@ -6,8 +6,8 @@ website: https://pixwlk.itch.io/petaporon
 related:
   - Gameboy Studio Music
   - Aseprite
-  - PicoCAD
   - Brush Ninja
+  - PicoCAD
   - Photo Edit Tools
   - Google Game Maker
 keywords:
@@ -16,6 +16,8 @@ keywords:
   - music creation
   - creation
   - petaporon free
+mentioned_posts:
+  - Creativity in 2025
 ---
 ## Create Music in a Web Browser
 

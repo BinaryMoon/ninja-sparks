@@ -15,6 +15,8 @@ keywords:
   - paper
   - golf
   - paper apps
+mentioned_posts:
+  - Screens, Paper, and the Games I Love
 ---
 Gladden Design is a husband-and-wife studio, run by Tom and Sarah Brinton, creating paper-based games and tools that use ideas borrowed from videogame design and procedural generation. Their best-known work, Paper Apps Dungeon, is a solo role-playing game presented as a pocket-sized book, where each page represents a room in a procedurally generated dungeon. Every copy is unique, and all you need to play is a pencil and a die.
 

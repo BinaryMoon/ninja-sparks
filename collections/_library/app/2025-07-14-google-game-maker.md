@@ -15,6 +15,8 @@ keywords:
   - game
   - google doodle
   - game maker
+mentioned_posts:
+  - Google’s Hidden Game Maker
 ---
 This interactive Google Doodle celebrates Gerald “Jerry” Lawson, a key figure in early video game technology. It includes a built-in game maker that lets you create and play your own simple games — either platformers or top-down adventures.
 

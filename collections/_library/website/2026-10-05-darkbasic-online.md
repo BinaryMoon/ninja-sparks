@@ -17,6 +17,8 @@ keywords:
   - darkbasic game development
   - language
   - bring original
+mentioned_posts:
+  - Still Making Things
 ---
 DarkBASIC Online brings the original DarkBASIC game development language into the browser. Originally released in 1999, DarkBASIC made 3D game development accessible through a simple BASIC-style programming language.
 
