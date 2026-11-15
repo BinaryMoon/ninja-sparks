@@ -19,15 +19,25 @@ keywords:
 mentioned_posts:
   - Still Making Things
   - Play Something, Learn Something
+  - Small Joys and Crazy Beautiful Skies
   - Shoelaces, Rabbits, and More Niche Sites
+  - Maps, Systems, and Creativity
   - The Week Everything Clicked
+  - Game Boy Music and Stop Motion Magic
   - Star Wars, side projects, and strange ideas
   - A creative week in London
+  - Bulk Photo Tools and Behind the Scenes
+  - Driving Nowhere (on purpose)
+  - A Game Update, a Drawing Tool, and PicoCAD 2
+  - Screens, Paper, and the Games I Love
   - Creative Tools, Then and Now
   - 'Welcome to 2026: BeepMini, Blender, and a cosy soundtrack'
   - Student Animation Showcase
   - Blocks, Boredom, and Big Cities
   - Carrd, Choirs, and Creative Toys
+  - Google’s Hidden Game Maker
+  - Note Taking, and Drawing Skills
+  - Papercraft Tools and Lego Experiments
   - Paper Toys and Zelda
   - Programming and Games
   - Retro Game Making, and Custom TCGs

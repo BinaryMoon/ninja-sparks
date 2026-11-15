@@ -14,6 +14,8 @@ keywords:
   - audio
   - effect
   - work
+mentioned_posts:
+  - The Week Everything Clicked
 ---
 AudioMass is a free browser-based audio editor that feels a bit like Audacity, but runs entirely online. You can record, edit, trim, layer, and apply effects to audio without installing anything, making it surprisingly powerful for a web app.
 
