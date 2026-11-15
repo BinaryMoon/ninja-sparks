@@ -64,7 +64,7 @@ layout: page
 	<div class="t:grid grid-cols2">
 	{%- for related_post in page.mentioned_posts -%}
 	{% assign post = site.posts | where: "title", related_post | first %}
-	{% include post-archive.html post=post %}
+	{% include post-archive.html post=post hide_description=true %}
 	{%- endfor -%}
 	</div>
 
