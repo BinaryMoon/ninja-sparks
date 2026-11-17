@@ -30,6 +30,13 @@ layout: page
 			{% endunless %}
 			<li><p class="m0 f6">{{ page.description }}</p></li>
 		</ul>
+
+		<div class="flex flex-col gap2 m-y4 bg-white p3 b b0 b-t2 b-green">
+			<h3 class="m0">✉️ Get Ninja Sparks</h3>
+			<p class="m0 f6">Creative ideas, useful tools, and interesting links delivered to your inbox every 2 weeks.</p>
+			<p class="m0"><a href="#newsletter-signup" class="btn bg-green f6">Join Free &rarr;</a></p>
+		</div>
+
 	</sidebar>
 </div>
 
@@ -39,7 +46,7 @@ layout: page
 
 
 {%- if page.related %}
-<section class="container m-y5">
+<section class="container m-y6">
 
 	<h2 class="f2">Related Library Items</h2>
 
@@ -57,12 +64,18 @@ layout: page
 
 
 {%- if page.mentioned_posts %}
-<section class="container m-y5">
+<section class="container m-y6">
 
-	<h2 class="f2">{{ page.title }} Mentioned in the Newsletter</h2>
+	{% assign related_posts = page.mentioned_posts | slice: 0,10 %}
+	{% assign mention_label = "Mentions" %}
+	{% if related_posts.size == 1 %}
+		{% assign mention_label = "" %}
+	{% endif %}
+
+	<h2 class="f2">{{ page.title }} {{ mention_label }} in Ninja Sparks</h2>
 
 	<div class="t:grid grid-cols2">
-	{%- for related_post in page.mentioned_posts -%}
+	{%- for related_post in related_posts -%}
 	{% assign post = site.posts | where: "title", related_post | first %}
 	{% include post-archive.html post=post hide_description=true %}
 	{%- endfor -%}
