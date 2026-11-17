@@ -7,7 +7,7 @@ related:
   - Little Games, Big Discoveries
   - Figuring Things Out
   - Games, Constraints and Creativity
-  - Play Something, Learn Something
+  - Game Dev and Ample Assets
 keywords:
   - game
   - time

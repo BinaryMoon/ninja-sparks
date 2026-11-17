@@ -9,8 +9,8 @@ related:
   - Making Things Differently
   - Still Making Things
 keywords:
-  - stop motion
   - stop
+  - stop motion
   - music
   - motion
   - studio
