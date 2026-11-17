@@ -15,7 +15,7 @@ keywords:
   - retro puzzle
   - puzzle maker
   - retro
-  - nes
+  - maker
 mentioned_posts:
   - Games, Constraints and Creativity
 ---

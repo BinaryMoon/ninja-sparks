@@ -3,12 +3,12 @@ title: GB Studio
 description: A free, open-source game maker for creating real Game Boy games with optional coding.
 website: https://www.gbstudio.dev/
 related:
+  - Godot
   - Google Game Maker
   - Blender
   - Pico-8
   - Gameboy Studio Music
   - Code.org
-  - Aseprite
 keywords:
   - game
   - game boy

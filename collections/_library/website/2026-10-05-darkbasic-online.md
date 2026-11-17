@@ -13,8 +13,8 @@ related:
   - Pixel Cam
 keywords:
   - darkbasic
-  - game development
   - darkbasic game development
+  - game development
   - language
   - bring original
 mentioned_posts:
