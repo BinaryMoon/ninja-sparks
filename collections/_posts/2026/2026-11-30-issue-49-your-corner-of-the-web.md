@@ -19,6 +19,8 @@ These sites tend to be made by small teams, or even individuals, and are often m
 
 I think having your own little corner of the internet is a brilliant thing to do. Unlike social media, you have much more control over what appears on your site, and you can shape it how you want without worrying about algorithms. You're also free to be experimental or weird, or purely yourself.
 
+Your website doesn't have to be a business, a portfolio or something that makes money. It could just be a collection of things you like. I think we've lost a bit of that over the years, and I'd love to see more of it. Back when the internet was new you could find all sorts of personal pages filled with hobbies, interests and random thoughts, and I think that's something worth bringing back.
+
 ### [Neocities](https://neocities.org)
 
 Neocities is a modern revival of the old [GeoCities](https://en.wikipedia.org/wiki/GeoCities) concept, allowing anyone to create and host their own website for free. It's a great way to learn web development and be part of a small, creative community.
@@ -29,9 +31,9 @@ Personally, if I wanted to create a free website and learn some web development,
 
 ### [OMG.LOL](https://omg.lol)
 
-OMG.LOL is a rather quirky platform that lets you create your own little home on the internet in just a few minutes. It's a lot simpler than Neocities, which makes it great for people who just want a homepage.
+OMG.LOL is a rather quirky platform that lets you create your own little home on the internet in just a few minutes. The features are a lot simpler than Neocities, which makes it great for people who just want a homepage.
 
-You can either use a Markdown editor to make a basic links page pointing people to your social media profiles and other points of interest, or you can use HTML to make a single web page.
+You can either use a Markdown editor to very quickly create a homepage that could have some text andlinks pointing people to your social media profiles and other points of interest, or you can use HTML to make a single web page.
 
 There's also a surprising amount of other stuff included. Built-in Fediverse integration allows you to connect with other users and share things on Mastodon. It also has a URL shortener and a Pastebin-style service for sharing text snippets.
 
@@ -43,9 +45,11 @@ Plus, it's quirky. You can drag and drop elements around the page to create pret
 
 I really like that it encourages you to be creative and make something individual rather than following the latest web design trends.
 
+I feel like mmm.page is the closest to the spirit of the old school web. It allows you to feel your website with animated gifs and just make something that is uniquely yours.
+
 ### [Carrd.co](https://carrd.co)
 
-Carrd.co is a popular platform for creating responsive, one-page websites. It's particularly good for things like personal homepages, portfolios and landing pages.
+Carrd.co is a popular platform for creating responsive, one-page websites. It's particularly good for things like personal homepages, portfolios and landing pages. I have seen quite a lot of people use it to link to on social media profiles as a central hub for their online presence. It's a bit like a digital business card (hence the name?).
 
 It doesn't offer quite the same creative freedom as mmm.page, but if you want something a little more conventional, there's a good selection of templates and plenty of customisation options. You can make a professional-looking website without knowing any code.
 
@@ -60,6 +64,8 @@ I also like that it allows you to create websites with multiple pages whilst kee
 ---
 
 ## Directories
+
+Of course, one of the nice things about making websites is seeing what other people have made.
 
 One of the things I miss about the old internet is stumbling across interesting websites. These days, so much of what we see is dictated by social media algorithms and search engines.
 
@@ -82,8 +88,6 @@ Ooh Directory is a more traditional web directory run by a single person. It fea
 Blogroll is a directory of blogs, but what's particularly interesting is that the homepage displays the latest blog posts from the community. It's a nice way to see what people have been writing about.
 
 I really like this concept, and it's actually something I started making years ago for WordPress. I think it works particularly well when you filter by topic, so you only see the posts relevant to your interests.
-
-I'd encourage you to spend a bit of time exploring these directories. There are still loads of people making interesting things on the internet, and perhaps they'll inspire you to make a little website of your own.
 
 ---
 
@@ -108,3 +112,7 @@ A couple of nights ago, I watched Brett Goldstein's stand-up comedy special. He 
 Also, in unrelated news, I watched the [teaser trailer for Star Wars Starfighter](https://www.youtube.com/watch?v=-2--8j4JRcI), and it looks right up my alley. I don't know how it fits into the wider Star Wars universe, but I'm very much looking forward to it.
 
 {% include embed-youtube.html video="-2--8j4JRcI" %}
+
+---
+
+If you've got a spare half an hour this week, have a go at making a little website. It doesn't have to be useful, and it certainly doesn't have to be sensible. Some of my favourite websites are neither. The important thing is to just create something that feels uniquely yours, and to enjoy the process of making it.
