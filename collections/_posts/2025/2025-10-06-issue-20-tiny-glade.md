@@ -9,8 +9,8 @@ related:
   - A Game Update, a Drawing Tool, and PicoCAD 2
   - Blocks, Boredom, and Big Cities
 keywords:
-  - tiny glade
   - glade
+  - tiny glade
   - tiny
   - cosy
   - concept artist

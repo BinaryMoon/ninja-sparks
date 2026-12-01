@@ -6,8 +6,8 @@ related:
   - Still Making Things
   - Figuring Things Out
   - The Week Everything Clicked
+  - Your Own Little Corner of the Internet
   - A Link to the Past
-  - Note Taking, and Drawing Skills
 keywords:
   - site
   - animation

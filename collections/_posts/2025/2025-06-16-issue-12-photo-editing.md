@@ -13,7 +13,7 @@ keywords:
   - photo
   - atari
   - cow
-  - game
+  - chess
 ---
 I'm currently writing this in the evening of Father's day in the UK. I had a lovely day with my family, playing video games with my son, and seeing my wife's parents for dinner.
 

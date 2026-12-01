@@ -6,14 +6,14 @@ related:
   - Still Making Things
   - Little Games, Big Discoveries
   - Figuring Things Out
+  - Your Own Little Corner of the Internet
   - Games, Constraints and Creativity
-  - Game Dev and Ample Assets
 keywords:
   - game
   - time
   - ocarina time
-  - ocarina
   - little
+  - ocarina
 ---
 Welcome to a brand new issue of Ninja Sparks.
 
